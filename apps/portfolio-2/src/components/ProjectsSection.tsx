@@ -1,20 +1,45 @@
 'use client';
 
+import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 export function ProjectsSection() {
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const dx = (x / rect.width - 0.5) * 2;
+    const dy = (y / rect.height - 0.5) * 2;
+
+    card.style.setProperty('--spotlight-x', `${x}px`);
+    card.style.setProperty('--spotlight-y', `${y}px`);
+    card.style.transform = `perspective(1000px) rotateX(${-dy * 7}deg) rotateY(${dx * 7}deg) scale3d(1.015, 1.015, 1.015)`;
+  };
+
+  const handleCardMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
+    const card = e.currentTarget;
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+  };
+
   return (
     <section className="work wrap" id="projects">
       <div className="head reveal">
         <div className="kicker">
-          <b>01</b> SELECTED WORK
+          <b>02</b> SELECTED WORK · CASE STUDIES
         </div>
-        <div className="count">A few things I&apos;ve built ↘</div>
+        <div className="count">Production apps &amp; experiments ↘</div>
       </div>
 
       <div className="grid">
         {/* NextLink */}
-        <article className="project reveal">
+        <article
+          className="project reveal interactive-tilt"
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+          data-cursor="VISIT"
+        >
           <div className="visual">
             <div className="window">
               <div className="dots">
@@ -39,11 +64,11 @@ export function ProjectsSection() {
 
           <div className="meta">
             <div>
-              <div className="num">01 / PRODUCT</div>
+              <div className="num">01 / PRODUCT &amp; EDGE</div>
               <h3>NextLink</h3>
               <p>
-                A link management platform to shorten, organize and track links with
-                analytics, custom expiration rules, and edge redirects.
+                A high-speed link management platform to shorten, organize and track
+                links with real-time analytics, custom expiration rules, and edge redirects.
               </p>
               <div className="tags">
                 <span>Next.js</span>
@@ -61,7 +86,7 @@ export function ProjectsSection() {
             </div>
 
             <a
-              className="round"
+              className="round magnetic"
               href="https://link.vivekkk.in"
               target="_blank"
               rel="noreferrer"
@@ -73,14 +98,19 @@ export function ProjectsSection() {
         </article>
 
         {/* SettleUp */}
-        <article className="project reveal">
+        <article
+          className="project reveal interactive-tilt"
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+          data-cursor="VISIT"
+        >
           <div className="visual">
             <div className="orb" />
           </div>
 
           <div className="meta">
             <div>
-              <div className="num">02 / PRODUCT</div>
+              <div className="num">02 / FINTECH &amp; GRAPH</div>
               <h3>SettleUp</h3>
               <p>
                 A group expense-sharing and debt-simplification platform featuring an
@@ -104,7 +134,7 @@ export function ProjectsSection() {
             </div>
 
             <a
-              className="round"
+              className="round magnetic"
               href="https://settleup.vivekkk.in"
               target="_blank"
               rel="noreferrer"
@@ -116,7 +146,12 @@ export function ProjectsSection() {
         </article>
 
         {/* RenderPDF */}
-        <article className="project reveal">
+        <article
+          className="project reveal interactive-tilt"
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+          data-cursor="VISIT"
+        >
           <div className="visual">
             <div className="window">
               <div className="dots">
@@ -148,8 +183,8 @@ export function ProjectsSection() {
               <div className="num">03 / DEVELOPER TOOL</div>
               <h3>RenderPDF</h3>
               <p>
-                An API to render HTML into PDFs, with support for templates, headers,
-                footers and custom styling.
+                A developer-first API to render complex HTML into high-fidelity PDFs, with
+                support for dynamic templates, headers, footers and custom CSS print media.
               </p>
               <div className="tags">
                 <span>Next.js</span>
@@ -167,7 +202,7 @@ export function ProjectsSection() {
             </div>
 
             <a
-              className="round"
+              className="round magnetic"
               href="https://pdf.vivekkk.in"
               target="_blank"
               rel="noreferrer"
@@ -179,7 +214,12 @@ export function ProjectsSection() {
         </article>
 
         {/* Recommendations */}
-        <article className="project reveal">
+        <article
+          className="project reveal interactive-tilt"
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+          data-cursor="VIEW"
+        >
           <div className="visual">
             <div
               className="orb"
@@ -189,11 +229,11 @@ export function ProjectsSection() {
 
           <div className="meta">
             <div>
-              <div className="num">04 / ENGINEERING</div>
+              <div className="num">04 / HIGH-CONCURRENCY INFRA</div>
               <h3>Recommendations</h3>
               <p>
                 Multi-tenant recommendation infrastructure powering personalized
-                product experiences across mobile apps and web.
+                product experiences across mobile apps and web with sub-100ms response targets.
               </p>
               <div className="tags">
                 <span>NestJS</span>
@@ -202,10 +242,16 @@ export function ProjectsSection() {
                 <span>Redis</span>
                 <span>PostgreSQL</span>
               </div>
+              <div className="project-stats">
+                <span>Sub-100ms P95</span>
+                <span>Multi-Tenant</span>
+                <span>Redis Pipeline</span>
+                <small>PRODUCTION</small>
+              </div>
             </div>
 
             <a
-              className="round"
+              className="round magnetic"
               href="https://github.com/singhvivek7"
               target="_blank"
               rel="noreferrer"

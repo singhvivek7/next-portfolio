@@ -3,7 +3,9 @@
 import { GlowCursor } from '@/components/GlowCursor';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
+import { MarqueeTicker } from '@/components/MarqueeTicker';
 import { ProjectsSection } from '@/components/ProjectsSection';
+import { ServicesSection } from '@/components/ServicesSection';
 import { ExperienceSection } from '@/components/ExperienceSection';
 import { AboutSection } from '@/components/AboutSection';
 import { MetricsSection } from '@/components/MetricsSection';
@@ -23,7 +25,9 @@ export default function Home() {
 
       <main>
         <HeroSection />
+        <MarqueeTicker />
         <ProjectsSection />
+        <ServicesSection />
         <ExperienceSection />
         <AboutSection />
         <MetricsSection />

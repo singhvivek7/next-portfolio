@@ -5,7 +5,7 @@ export function ExperienceSection() {
     <section className="experience wrap" id="experience">
       <div className="head reveal">
         <div className="kicker">
-          <b>02</b> THE JOURNEY · EXPERIENCE
+          <b>03</b> THE JOURNEY · EXPERIENCE
         </div>
         <div className="count">Building, learning, improving</div>
       </div>

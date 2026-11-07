@@ -140,12 +140,22 @@ export function ThreeCanvas() {
       my += (ty - my) * 0.025;
 
       const p = geo.attributes.position.array as Float32Array;
+      const targetMx = mx * 7;
+      const targetMy = -my * 4;
+
       for (let i = 0; i < n; i++) {
         const k = i * 3;
         const x = base[k];
         const y = base[k + 1];
-        p[k + 1] = y + Math.sin(x * 0.72 + t * 0.62) * 0.36 + Math.sin(x * 1.7 - t * 0.34) * 0.13;
-        p[k + 2] = base[k + 2] + Math.cos(x * 0.5 + t * 0.4) * 0.24;
+
+        // Mouse proximity ripple calculation
+        const dx = x - targetMx;
+        const dy = y - targetMy;
+        const distSq = dx * dx + dy * dy;
+        const ripple = distSq < 9 ? (3 - Math.sqrt(distSq)) * 0.28 : 0;
+
+        p[k + 1] = y + Math.sin(x * 0.72 + t * 0.62) * 0.36 + Math.sin(x * 1.7 - t * 0.34) * 0.13 + ripple * 0.35;
+        p[k + 2] = base[k + 2] + Math.cos(x * 0.5 + t * 0.4) * 0.24 + ripple;
       }
       geo.attributes.position.needsUpdate = true;
 
