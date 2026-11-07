@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowUpRight, Copy, Check, Send, Sparkles } from 'lucide-react';
 
 const SERVICE_OPTIONS = [
@@ -21,6 +21,19 @@ export function ContactSection() {
   const [selectedBudget, setSelectedBudget] = useState(BUDGET_OPTIONS[1]);
   const [clientNotes, setClientNotes] = useState('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const handleServiceSelect = (e: CustomEvent<string>) => {
+      if (e.detail && SERVICE_OPTIONS.includes(e.detail)) {
+        setSelectedService(e.detail);
+      }
+    };
+
+    window.addEventListener('select-service', handleServiceSelect as EventListener);
+    return () => {
+      window.removeEventListener('select-service', handleServiceSelect as EventListener);
+    };
+  }, []);
 
   const emailTo = 'singhvivek1999@yahoo.com';
   const emailSubject = encodeURIComponent(
@@ -49,7 +62,7 @@ export function ContactSection() {
     <section className="contact wrap" id="contact">
       <div className="head reveal">
         <div className="kicker">
-          <b>06</b> GET IN TOUCH · START A PROJECT
+          <b>09</b> GET IN TOUCH · START A PROJECT
         </div>
         <div className="count">Currently available for select freelance contracts ↗</div>
       </div>
@@ -194,6 +207,21 @@ export function ContactSection() {
                 </>
               )}
             </button>
+          </div>
+
+          <div className="planner-helper">
+            <span>Prefer webmail? </span>
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailTo}&su=${emailSubject}&body=${encodeURIComponent(
+                briefText
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="gmail-link"
+            >
+              Open directly in Gmail
+            </a>
+            <span> or use &apos;Copy Brief&apos;</span>
           </div>
         </div>
       </div>

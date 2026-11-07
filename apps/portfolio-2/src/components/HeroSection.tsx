@@ -163,7 +163,7 @@ export function HeroSection() {
         </div>
 
         {/* Interactive Code Window */}
-        <aside className="hero-code" aria-label="Interactive Architecture Preview">
+        <aside className="hero-code reveal" aria-label="Interactive Architecture Preview">
           <div className="code-head">
             <div className="code-tabs">
               <button
@@ -211,6 +211,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={runSimulation}
+                disabled={isSimulating}
                 className={`code-action-btn run-btn ${isSimulating ? 'simulating' : ''}`}
                 title="Run Benchmark simulation"
                 aria-label="Run benchmark simulation"
@@ -241,7 +242,7 @@ export function HeroSection() {
       <div className="wrap hero-footer-bar" aria-hidden="true">
         <div className="scroll">Scroll to explore services &amp; work</div>
         <div className="hero-no">
-          01 <b>/</b> 06
+          01 <b>/</b> 09
         </div>
       </div>
     </section>

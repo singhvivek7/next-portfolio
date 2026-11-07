@@ -5,7 +5,7 @@ export function SkillsSection() {
     <section className="skills wrap" id="skills">
       <div className="head reveal">
         <div className="kicker">
-          <b>06</b> Toolkit
+          <b>07</b> Toolkit
         </div>
         <div className="count">Tools I use to make things work</div>
       </div>

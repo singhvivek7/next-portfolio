@@ -86,8 +86,22 @@ const SERVICES: ServiceItem[] = [
   },
 ];
 
+const SERVICE_MAP: Record<string, string> = {
+  'fullstack-mvp': 'Full-Stack MVP Development',
+  'microservices-api': 'Backend & Microservices',
+  'cloud-devops': 'Cloud Infrastructure (AWS/DevOps)',
+  'audit-performance': 'Performance & Database Audit',
+};
+
 export function ServicesSection() {
   const [activeService, setActiveService] = useState<string>(SERVICES[0].id);
+
+  const handleInquire = (serviceId: string) => {
+    const target = SERVICE_MAP[serviceId];
+    if (target && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('select-service', { detail: target }));
+    }
+  };
 
   return (
     <section className="services wrap" id="services">
@@ -156,6 +170,7 @@ export function ServicesSection() {
               <a
                 href="#contact"
                 className="service-cta link magnetic"
+                onClick={() => handleInquire(service.id)}
                 aria-label={`Inquire about ${service.title}`}
               >
                 Inquire about this <ArrowUpRight size={16} aria-hidden="true" />

@@ -5,7 +5,7 @@ export function MetricsSection() {
     <section className="metrics wrap">
       <div className="head reveal">
         <div className="kicker">
-          <b>05</b> At a glance
+          <b>06</b> At a glance
         </div>
         <div className="count">How I approach engineering</div>
       </div>

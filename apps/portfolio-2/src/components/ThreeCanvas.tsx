@@ -36,8 +36,9 @@ export function ThreeCanvas() {
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.z = 17;
 
-    // 14,500 particles wave field
-    const n = 14500;
+    // Adaptive particle count based on screen width (7,500 on mobile, 14,500 on desktop)
+    const isMobile = window.innerWidth < 768;
+    const n = isMobile ? 7500 : 14500;
     const pos = new Float32Array(n * 3);
     const base = new Float32Array(n * 3);
     const col = new Float32Array(n * 3);
@@ -68,7 +69,7 @@ export function ThreeCanvas() {
     const pts = new THREE.Points(
       geo,
       new THREE.PointsMaterial({
-        size: 0.018,
+        size: isMobile ? 0.024 : 0.018,
         vertexColors: true,
         transparent: true,
         opacity: isLight ? 0.65 : 0.78,
@@ -131,9 +132,11 @@ export function ThreeCanvas() {
     });
 
     const clock = new THREE.Clock();
-    let animId: number;
+    let animId: number = 0;
+    let isVisible = true;
 
     const render = () => {
+      if (!isVisible) return;
       animId = requestAnimationFrame(render);
       const t = clock.getElapsedTime();
       mx += (tx - mx) * 0.025;
@@ -167,6 +170,25 @@ export function ThreeCanvas() {
       renderer.render(scene, camera);
     };
 
+    // IntersectionObserver to pause Three.js loop when off-screen
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        const wasVisible = isVisible;
+        isVisible = entry.isIntersecting;
+
+        if (isVisible && !wasVisible) {
+          clock.start();
+          animId = requestAnimationFrame(render);
+        } else if (!isVisible && wasVisible) {
+          cancelAnimationFrame(animId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    const observeTarget = canvas.parentElement || canvas;
+    intersectionObserver.observe(observeTarget);
+
     render();
 
     return () => {
@@ -175,6 +197,7 @@ export function ThreeCanvas() {
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
       themeObserver.disconnect();
+      intersectionObserver.disconnect();
       geo.dispose();
       (pts.material as THREE.Material).dispose();
       renderer.dispose();

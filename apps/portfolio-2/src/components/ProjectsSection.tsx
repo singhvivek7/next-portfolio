@@ -1,6 +1,5 @@
 'use client';
 
-import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 export function ProjectsSection() {
@@ -23,11 +22,22 @@ export function ProjectsSection() {
     card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
   };
 
+  const handleCardClick = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLElement>, url: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   return (
     <section className="work wrap" id="projects">
       <div className="head reveal">
         <div className="kicker">
-          <b>02</b> SELECTED WORK · CASE STUDIES
+          <b>03</b> SELECTED WORK · CASE STUDIES
         </div>
         <div className="count">Production apps &amp; experiments ↘</div>
       </div>
@@ -38,7 +48,13 @@ export function ProjectsSection() {
           className="project reveal interactive-tilt"
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
+          onClick={() => handleCardClick('https://link.vivekkk.in')}
+          onKeyDown={(e) => handleCardKeyDown(e, 'https://link.vivekkk.in')}
+          tabIndex={0}
+          role="link"
+          aria-label="View NextLink live platform"
           data-cursor="VISIT"
+          style={{ cursor: 'pointer' }}
         >
           <div className="visual">
             <div className="window">
@@ -90,6 +106,7 @@ export function ProjectsSection() {
               href="https://link.vivekkk.in"
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label="Visit NextLink live site"
             >
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -102,7 +119,13 @@ export function ProjectsSection() {
           className="project reveal interactive-tilt"
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
+          onClick={() => handleCardClick('https://settleup.vivekkk.in')}
+          onKeyDown={(e) => handleCardKeyDown(e, 'https://settleup.vivekkk.in')}
+          tabIndex={0}
+          role="link"
+          aria-label="View SettleUp live platform"
           data-cursor="VISIT"
+          style={{ cursor: 'pointer' }}
         >
           <div className="visual">
             <div className="orb" />
@@ -138,6 +161,7 @@ export function ProjectsSection() {
               href="https://settleup.vivekkk.in"
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label="Visit SettleUp live site"
             >
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -150,7 +174,13 @@ export function ProjectsSection() {
           className="project reveal interactive-tilt"
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
+          onClick={() => handleCardClick('https://pdf.vivekkk.in')}
+          onKeyDown={(e) => handleCardKeyDown(e, 'https://pdf.vivekkk.in')}
+          tabIndex={0}
+          role="link"
+          aria-label="View RenderPDF live platform"
           data-cursor="VISIT"
+          style={{ cursor: 'pointer' }}
         >
           <div className="visual">
             <div className="window">
@@ -206,6 +236,7 @@ export function ProjectsSection() {
               href="https://pdf.vivekkk.in"
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label="Visit RenderPDF live site"
             >
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -218,7 +249,13 @@ export function ProjectsSection() {
           className="project reveal interactive-tilt"
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
+          onClick={() => handleCardClick('https://github.com/singhvivek7')}
+          onKeyDown={(e) => handleCardKeyDown(e, 'https://github.com/singhvivek7')}
+          tabIndex={0}
+          role="link"
+          aria-label="View Recommendations on GitHub"
           data-cursor="VIEW"
+          style={{ cursor: 'pointer' }}
         >
           <div className="visual">
             <div
@@ -255,6 +292,7 @@ export function ProjectsSection() {
               href="https://github.com/singhvivek7"
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label="View Recommendations on GitHub"
             >
               <ArrowUpRight size={18} aria-hidden="true" />

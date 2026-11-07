@@ -7,7 +7,7 @@ export function AboutSection() {
     <section className="about wrap" id="about">
       <div className="head reveal">
         <div className="kicker">
-          <b>04</b> A bit about me
+          <b>05</b> A bit about me
         </div>
         <div className="count">Engineer by craft. Curious by nature.</div>
       </div>

@@ -5,7 +5,7 @@ export function EducationSection() {
     <section className="education wrap" id="education">
       <div className="head reveal">
         <div className="kicker">
-          <b>07</b> Education
+          <b>08</b> Education
         </div>
         <div className="count">Learning is ongoing</div>
       </div>
