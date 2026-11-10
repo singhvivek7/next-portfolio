@@ -44,8 +44,8 @@ export function ThreeCanvas() {
     const col = new Float32Array(n * 3);
 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const lime = new THREE.Color(isLight ? '#386c2e' : '#c8f169');
-    const pale = new THREE.Color(isLight ? '#678d59' : '#e0e9c8');
+    const lime = new THREE.Color(isLight ? '#FF6A00' : '#FF6A00');
+    const pale = new THREE.Color(isLight ? '#777777' : '#D9D9D9');
 
     for (let i = 0; i < n; i++) {
       const u = Math.random() * Math.PI * 2;

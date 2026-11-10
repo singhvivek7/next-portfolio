@@ -1,6 +1,6 @@
 export const DATA = {
-  name: 'Vivek Kumar',
-  initials: 'VK',
+  name: 'Vivek Singh',
+  initials: 'VS',
   brandName: 'vivek',
   url: 'https://vivekkk.in',
   title: 'Full-Stack Engineer',

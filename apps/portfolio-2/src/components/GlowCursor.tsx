@@ -54,14 +54,19 @@ export function GlowCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const interactive = target.closest('a, button, input, textarea, [data-cursor], .project, .service-card');
+      const interactive = target.closest(
+        'a, button, input, textarea, [data-cursor], .project-card-item, .project, .service-card'
+      );
       if (interactive) {
         const customText = interactive.getAttribute('data-cursor');
         if (customText) {
           setCursorText(customText);
           ring.classList.add('cursor-ring-expanded', 'cursor-has-text');
-        } else if (interactive.classList.contains('project')) {
-          setCursorText('VIEW');
+        } else if (
+          interactive.classList.contains('project-card-item') ||
+          interactive.classList.contains('project')
+        ) {
+          setCursorText('CASE STUDY ↗');
           ring.classList.add('cursor-ring-expanded', 'cursor-has-text');
         } else {
           setCursorText('');
@@ -74,11 +79,21 @@ export function GlowCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const interactive = target.closest('a, button, input, textarea, [data-cursor], .project, .service-card');
+      const interactive = target.closest(
+        'a, button, input, textarea, [data-cursor], .project-card-item, .project, .service-card'
+      );
       if (interactive) {
         setCursorText('');
         ring.classList.remove('cursor-ring-hover', 'cursor-ring-expanded', 'cursor-has-text');
       }
+    };
+
+    const handlePointerDown = () => {
+      ring.classList.add('cursor-ring-click');
+    };
+
+    const handlePointerUp = () => {
+      ring.classList.remove('cursor-ring-click');
     };
 
     const handleMouseLeave = () => {
@@ -87,12 +102,16 @@ export function GlowCursor() {
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
     document.addEventListener('mouseover', handlePointerOver, { passive: true });
     document.addEventListener('mouseout', handlePointerOut, { passive: true });
     document.documentElement.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
       document.removeEventListener('mouseover', handlePointerOver);
       document.removeEventListener('mouseout', handlePointerOut);
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
