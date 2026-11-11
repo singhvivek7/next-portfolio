@@ -268,7 +268,7 @@ export function Navbar() {
       const y = window.scrollY;
       const scrolled = y > 64;
       setIsScrolled(scrolled);
-      if (orbDialRef.current) {
+      if (orbDialRef.current && window.innerWidth > 768) {
         orbDialRef.current.style.transform = `rotate(${(y * 0.08).toFixed(2)}deg)`;
       }
       if (!scrolled) {
@@ -910,6 +910,16 @@ export function Navbar() {
             bottom: 34px;
             width: 28px;
             height: 28px;
+          }
+
+          .orb-dial-group,
+          .mobile-nav-drawer {
+            animation: none;
+          }
+
+          .navbar-top,
+          .nav-orb-btn {
+            transition: opacity 0.2s ease;
           }
         }
 

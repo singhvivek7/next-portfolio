@@ -9,7 +9,8 @@ export function useGsapAnimations() {
     if (typeof window === 'undefined') return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
+    const isMobile = window.innerWidth <= 768;
+    if (reduce || isMobile) {
       document.querySelectorAll<HTMLElement>('.reveal, .navbar-top').forEach((e) => {
         e.style.opacity = '1';
         e.style.transform = 'none';
@@ -234,61 +235,41 @@ export function useGsapAnimations() {
             },
           }
         );
-      });
 
-      // Mobile gentle vertical parallax (no horizontal overflow)
-      mm.add('(max-width: 768px)', () => {
-        gsap.utils.toArray<HTMLElement>('.card-visual-container > div').forEach((art) => {
+        // Section Header Opposing Parallax (Desktop)
+        gsap.utils.toArray<HTMLElement>('.kicker b').forEach((kicker) => {
           gsap.fromTo(
-            art,
-            { y: 14 },
+            kicker,
+            { x: 0 },
             {
-              y: -14,
-              ease: 'none',
+              x: 16,
+              immediateRender: false,
               scrollTrigger: {
-                trigger: art.closest('.project-card-item'),
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1,
+                trigger: kicker,
+                start: 'top 92%',
+                end: 'bottom 20%',
+                scrub: 1.2,
               },
             }
           );
         });
-      });
 
-      // Section Header Opposing Parallax (All viewports)
-      gsap.utils.toArray<HTMLElement>('.kicker b').forEach((kicker) => {
-        gsap.fromTo(
-          kicker,
-          { x: 0 },
-          {
-            x: 16,
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: kicker,
-              start: 'top 92%',
-              end: 'bottom 20%',
-              scrub: 1.2,
-            },
-          }
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>('.head .count').forEach((count) => {
-        gsap.fromTo(
-          count,
-          { x: 0 },
-          {
-            x: -14,
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: count,
-              start: 'top 92%',
-              end: 'bottom 20%',
-              scrub: 1.2,
-            },
-          }
-        );
+        gsap.utils.toArray<HTMLElement>('.head .count').forEach((count) => {
+          gsap.fromTo(
+            count,
+            { x: 0 },
+            {
+              x: -14,
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: count,
+                start: 'top 92%',
+                end: 'bottom 20%',
+                scrub: 1.2,
+              },
+            }
+          );
+        });
       });
 
       // Refresh ScrollTrigger after DOM layout stabilizes

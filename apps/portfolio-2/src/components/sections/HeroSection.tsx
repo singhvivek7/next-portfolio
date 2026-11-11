@@ -339,7 +339,12 @@ export function HeroSection() {
         @media (max-width: 768px) {
           .hero-poster-fold {
             width: calc(100% - 40px);
-            padding: 5.5rem 0 2rem;
+            padding: 5.25rem 0 1.75rem;
+          }
+
+          .hero-headline-block {
+            margin: auto 0 1.35rem;
+            padding-top: clamp(11.5rem, 34vh, 15.5rem);
           }
 
           .hero-name-solid {
@@ -351,18 +356,32 @@ export function HeroSection() {
           }
 
           .hero-bottom-deck {
-            gap: 1.25rem;
+            gap: 1rem;
+            padding-top: 1.15rem;
           }
 
           .hero-deck-right {
             width: 100%;
             justify-content: space-between;
-            gap: 1rem;
+            gap: 0.85rem;
+          }
+
+          .hero-actions-row {
+            gap: 0.75rem 1rem;
+          }
+
+          .hero-cta-btn {
+            padding: 0.6rem 0.95rem;
+            font-size: 0.72rem;
           }
 
           .hero-scroll-meta {
             padding-left: 0;
             border-left: none;
+          }
+
+          .scroll-wheel {
+            animation: none;
           }
         }
       `}</style>

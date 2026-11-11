@@ -9,8 +9,16 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Respect user's motion preference
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Respect user's motion preference and keep native touch scroll on mobile
+    const isMobileOrTouch =
+      window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      isMobileOrTouch
+    ) {
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+      }
       return;
     }
 

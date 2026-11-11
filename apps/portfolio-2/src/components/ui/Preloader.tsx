@@ -31,9 +31,10 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
       }
     }
 
-    // If reduced motion or bypass param, finish immediately
+    // If reduced motion, mobile screen, or bypass param, finish immediately
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.innerWidth <= 768 ||
       window.location.search.includes('no-preloader')
     ) {
       setIsLoaded(true);

@@ -17,14 +17,10 @@ export function SceneFallback() {
       }}
     >
       <svg
+        className="fallback-svg"
         viewBox="0 0 600 600"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        style={{
-          width: 'min(520px, 85vw)',
-          height: 'min(520px, 85vw)',
-          animation: 'fallbackSpin 45s linear infinite',
-        }}
       >
         <circle
           cx="300"
@@ -89,12 +85,28 @@ export function SceneFallback() {
         <circle cx="300" cy="300" r="4" fill="#FF6A00" />
       </svg>
       <style jsx>{`
+        .fallback-svg {
+          width: min(520px, 85vw);
+          height: min(520px, 85vw);
+          animation: fallbackSpin 45s linear infinite;
+        }
+
         @keyframes fallbackSpin {
           from {
             transform: rotate(0deg);
           }
           to {
             transform: rotate(360deg);
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-fallback-visual {
+            opacity: 0.22 !important;
+          }
+
+          .fallback-svg {
+            animation: none;
           }
         }
       `}</style>

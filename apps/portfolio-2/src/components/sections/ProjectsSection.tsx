@@ -15,6 +15,7 @@ export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.innerWidth <= 768) return;
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -888,6 +889,11 @@ export function ProjectsSection() {
           .card-stats-row {
             flex-direction: column;
             gap: 0.5rem;
+          }
+
+          .vector-flow-dot {
+            animation: none;
+            display: none;
           }
         }
       `}</style>

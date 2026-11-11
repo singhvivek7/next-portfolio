@@ -128,6 +128,8 @@ export function HeroScene() {
       return;
     }
 
+    const isMobile = window.innerWidth <= 768;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -168,9 +170,9 @@ export function HeroScene() {
     fillLight.position.set(2, -9, -6);
     scene.add(fillLight);
 
-    // Background Depth Particles
+    // Background Depth Particles (minimal static stardust on mobile for performance)
     const isLightInit = document.documentElement.getAttribute('data-theme') === 'light';
-    const particleCount = window.innerWidth < 768 ? 1300 : 2500;
+    const particleCount = isMobile ? 350 : 2500;
     const particlePositions = new Float32Array(particleCount * 3);
     const particleBase = new Float32Array(particleCount * 3);
     const particleColors = new Float32Array(particleCount * 3);
@@ -230,14 +232,18 @@ export function HeroScene() {
     let clickImpulse = 0;
 
     const onPointerMove = (e: PointerEvent) => {
+      if (isMobile) return;
       targetX = (e.clientX / window.innerWidth - 0.5) * 2;
       targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     };
     const onPointerDown = () => {
+      if (isMobile) return;
       clickImpulse = 1;
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    if (!isMobile) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    }
 
     // Responsive Resize
     const onResize = () => {
@@ -250,10 +256,10 @@ export function HeroScene() {
       camera.aspect = width / Math.max(1, height);
 
       if (width < 768) {
-        camera.position.z = 18.5;
-        basePosY = 0.4;
-        xSpan = 0.75;
-        baseScale = 0.68;
+        camera.position.z = 15.8;
+        basePosY = 2.05;
+        xSpan = 0;
+        baseScale = 0.66;
       } else if (width < 1200) {
         camera.position.z = 16;
         basePosY = 0;
@@ -273,8 +279,7 @@ export function HeroScene() {
     window.addEventListener('resize', onResize, { passive: true });
     onResize();
 
-    // Full-Page GSAP ScrollTrigger Choreography
-    gsap.registerPlugin(ScrollTrigger);
+    // Full-Page GSAP ScrollTrigger Choreography (Desktop) / Simple Opacity Dim (Mobile)
     const scrollState = {
       xFactor: 0.72,
       yOffset: 0,
@@ -287,86 +292,102 @@ export function HeroScene() {
       opacity: 1,
     };
 
-    const scrollCtx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.0,
-        },
+    let scrollCtx: gsap.Context | null = null;
+    let refreshT1 = 0;
+    let refreshT2 = 0;
+
+    const onMobileScroll = () => {
+      const y = window.scrollY;
+      scrollState.opacity = Math.max(0.16, 1 - y / 340);
+      scrollState.yOffset = Math.min(1.8, y * 0.004);
+    };
+
+    if (isMobile) {
+      onMobileScroll();
+      window.addEventListener('scroll', onMobileScroll, { passive: true });
+    } else {
+      gsap.registerPlugin(ScrollTrigger);
+      scrollCtx = gsap.context(() => {
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.0,
+          },
+        });
+
+        // Stage 2: About / Philosophy
+        tl.to(scrollState, {
+          xFactor: -0.9,
+          yOffset: -0.3,
+          zOffset: -1.3,
+          rotX: 0.35,
+          rotY: 2.1,
+          rotZ: 0.25,
+          scale: 0.86,
+          spread: 0.45,
+          opacity: 0.34,
+          duration: 0.18,
+        })
+          // Stage 3: Experience Timeline
+          .to(scrollState, {
+            xFactor: 1.08,
+            yOffset: 0.25,
+            zOffset: -2.4,
+            rotX: -0.3,
+            rotY: 4.4,
+            rotZ: -0.2,
+            scale: 0.76,
+            spread: 0.8,
+            opacity: 0.24,
+            duration: 0.2,
+          })
+          // Stage 4: Selected Projects
+          .to(scrollState, {
+            xFactor: -1.08,
+            yOffset: -0.25,
+            zOffset: -2.6,
+            rotX: 0.4,
+            rotY: 7.0,
+            rotZ: 0.3,
+            scale: 0.78,
+            spread: 0.9,
+            opacity: 0.24,
+            duration: 0.24,
+          })
+          // Stage 5: Skills & Technical Repertoire
+          .to(scrollState, {
+            xFactor: 0.95,
+            yOffset: 0.15,
+            zOffset: -1.4,
+            rotX: -0.2,
+            rotY: 9.4,
+            rotZ: -0.15,
+            scale: 0.88,
+            spread: 0.5,
+            opacity: 0.3,
+            duration: 0.2,
+          })
+          // Stage 6: Contact & Footer Finale
+          .to(scrollState, {
+            xFactor: 0.88,
+            yOffset: 0.1,
+            zOffset: 0.3,
+            rotX: 0.15,
+            rotY: 11.8,
+            rotZ: 0,
+            scale: 0.98,
+            spread: 0.12,
+            opacity: 0.42,
+            duration: 0.18,
+          });
       });
 
-      // Stage 2: About / Philosophy
-      tl.to(scrollState, {
-        xFactor: -0.9,
-        yOffset: -0.3,
-        zOffset: -1.3,
-        rotX: 0.35,
-        rotY: 2.1,
-        rotZ: 0.25,
-        scale: 0.86,
-        spread: 0.45,
-        opacity: 0.34,
-        duration: 0.18,
-      })
-        // Stage 3: Experience Timeline
-        .to(scrollState, {
-          xFactor: 1.08,
-          yOffset: 0.25,
-          zOffset: -2.4,
-          rotX: -0.3,
-          rotY: 4.4,
-          rotZ: -0.2,
-          scale: 0.76,
-          spread: 0.8,
-          opacity: 0.24,
-          duration: 0.2,
-        })
-        // Stage 4: Selected Projects
-        .to(scrollState, {
-          xFactor: -1.08,
-          yOffset: -0.25,
-          zOffset: -2.6,
-          rotX: 0.4,
-          rotY: 7.0,
-          rotZ: 0.3,
-          scale: 0.78,
-          spread: 0.9,
-          opacity: 0.24,
-          duration: 0.24,
-        })
-        // Stage 5: Skills & Technical Repertoire
-        .to(scrollState, {
-          xFactor: 0.95,
-          yOffset: 0.15,
-          zOffset: -1.4,
-          rotX: -0.2,
-          rotY: 9.4,
-          rotZ: -0.15,
-          scale: 0.88,
-          spread: 0.5,
-          opacity: 0.3,
-          duration: 0.2,
-        })
-        // Stage 6: Contact & Footer Finale
-        .to(scrollState, {
-          xFactor: 0.88,
-          yOffset: 0.1,
-          zOffset: 0.3,
-          rotX: 0.15,
-          rotY: 11.8,
-          rotZ: 0,
-          scale: 0.98,
-          spread: 0.12,
-          opacity: 0.42,
-          duration: 0.18,
-        });
-    });
-
-    const refreshT1 = setTimeout(() => ScrollTrigger.refresh(), 300);
-    const refreshT2 = setTimeout(() => ScrollTrigger.refresh(), 2200);
+      refreshT1 = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+      refreshT2 = window.setTimeout(() => ScrollTrigger.refresh(), 2200);
+    }
 
     // Observe Dark / Light Theme Switching
     const themeObserver = new MutationObserver(() => {
@@ -413,26 +434,29 @@ export function HeroScene() {
         containerRef.current.style.opacity = String(scrollState.opacity);
       }
 
-      gyro.update(elapsed, currentX, currentY, scrollState.spread, clickImpulse);
+      const speedFactor = isMobile ? 0.45 : 1;
+      gyro.update(elapsed * speedFactor, currentX, currentY, scrollState.spread, clickImpulse);
 
-      const pArr = particleGeo.attributes.position.array as Float32Array;
-      for (let i = 0; i < particleCount; i++) {
-        const i3 = i * 3;
-        const bx = particleBase[i3];
-        const by = particleBase[i3 + 1];
-        const bz = particleBase[i3 + 2];
+      if (!isMobile) {
+        const pArr = particleGeo.attributes.position.array as Float32Array;
+        for (let i = 0; i < particleCount; i++) {
+          const i3 = i * 3;
+          const bx = particleBase[i3];
+          const by = particleBase[i3 + 1];
+          const bz = particleBase[i3 + 2];
 
-        const dx = bx - currentX * 5.5;
-        const dy = by + currentY * 4;
-        const distSq = dx * dx + dy * dy;
-        const wave = distSq < 16 ? (4 - Math.sqrt(distSq)) * 0.14 : 0;
+          const dx = bx - currentX * 5.5;
+          const dy = by + currentY * 4;
+          const distSq = dx * dx + dy * dy;
+          const wave = distSq < 16 ? (4 - Math.sqrt(distSq)) * 0.14 : 0;
 
-        pArr[i3] = bx + Math.sin(elapsed * 0.35 + bz * 0.4) * 0.12;
-        pArr[i3 + 1] = by + Math.cos(elapsed * 0.45 + bx * 0.4) * 0.14 + wave * 0.2;
-        pArr[i3 + 2] = bz + Math.sin(elapsed * 0.3 + by * 0.4) * 0.1;
+          pArr[i3] = bx + Math.sin(elapsed * 0.35 + bz * 0.4) * 0.12;
+          pArr[i3 + 1] = by + Math.cos(elapsed * 0.45 + bx * 0.4) * 0.14 + wave * 0.2;
+          pArr[i3 + 2] = bz + Math.sin(elapsed * 0.3 + by * 0.4) * 0.1;
+        }
+        particleGeo.attributes.position.needsUpdate = true;
+        particles.rotation.y = -elapsed * 0.03 + scrollState.rotY * 0.15;
       }
-      particleGeo.attributes.position.needsUpdate = true;
-      particles.rotation.y = -elapsed * 0.03 + scrollState.rotY * 0.15;
 
       renderer.render(scene, camera);
     };
@@ -454,9 +478,10 @@ export function HeroScene() {
 
     return () => {
       cancelAnimationFrame(animId);
-      clearTimeout(refreshT1);
-      clearTimeout(refreshT2);
-      scrollCtx.revert();
+      if (refreshT1) clearTimeout(refreshT1);
+      if (refreshT2) clearTimeout(refreshT2);
+      scrollCtx?.revert();
+      window.removeEventListener('scroll', onMobileScroll);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);

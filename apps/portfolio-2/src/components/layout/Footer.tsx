@@ -198,6 +198,10 @@ export function Footer() {
         }
 
         @media (max-width: 768px) {
+          .marquee-track {
+            animation: none;
+          }
+
           .footer-editorial {
             padding: 3rem 0 2.5rem;
           }
