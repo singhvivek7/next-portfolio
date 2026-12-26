@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DATA } from "@/data/resume";
+import { StyledJsxRegistry } from "@/lib/styled-jsx-registry";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -70,8 +71,10 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="grain" aria-hidden="true" />
-        {children}
+        <StyledJsxRegistry>
+          <div className="grain" aria-hidden="true" />
+          {children}
+        </StyledJsxRegistry>
       </body>
     </html>
   );

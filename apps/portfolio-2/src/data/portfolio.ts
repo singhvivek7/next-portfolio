@@ -66,12 +66,12 @@ export const PORTFOLIO_DATA = {
   },
 
   about: {
-    kicker: '01 / PHILOSOPHY & CRAFT',
+    kicker: 'PHILOSOPHY & CRAFT',
     title: 'Architecting for Resilience',
     paragraph1:
-      "I'm a software engineer passionate about building distributed systems, scalable backend architectures and meaningful digital experiences.",
+      'Software Engineer with 3+ years of experience building scalable backend systems and production-grade applications across fintech and healthtech.',
     paragraph2:
-      'I enjoy solving complex engineering problems, optimizing performance and designing systems that work reliably at scale.',
+      'Experienced in microservices, payment infrastructure, API performance optimisation, database design, and system architecture.',
     pillars: [
       {
         num: '01',
@@ -97,74 +97,69 @@ export const PORTFOLIO_DATA = {
   },
 
   experience: {
-    kicker: '02 / CAREER TIMELINE',
+    kicker: 'CAREER TIMELINE',
     title: 'Experience',
     subtitle: 'Designing and owning production backend microservices across high-growth engineering teams.',
     items: [
       {
         company: 'Traya Health',
-        location: 'Bengaluru, Karnataka',
+        location: 'Bengaluru, India',
         period: 'JUN 2025 — PRESENT',
         roles: [
           {
             title: 'Software Development Engineer II',
-            period: 'APR 2026 — PRESENT',
+            period: 'FEB 2026 — PRESENT',
             isCurrent: true,
             skills: ['Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'Redis', 'Microservices', 'REST APIs'],
             highlights: [
-              'Own and scale the core recommendations microservice in Node.js, Express.js, and NestJS, delivering personalized healthcare experiences across Shopify, mobile app, and web platforms.',
-              'Engineer high-throughput backend APIs and real-time data pipelines to ensure high availability and resilient service scaling under heavy user traffic.',
-              'Improve database query performance, asynchronous background workflows, and service resource utilization to maintain sub-100ms response times.',
-              'Work across API design, CMS integration, observability, and production reliability under high concurrency.',
+              'Architect and own the business-critical recommendations service powering personalised healthcare journeys across 4 platforms: web, mobile apps, offline stores, and storefront.',
+              'Bootstrapped backend architecture and services from scratch for 2 new business verticals: KIBO (hair transplant) and TrueShift (weight management).',
+              'Drive backend architecture, API design, database modelling, and production readiness across 3 business verticals: Traya, KIBO, and TrueShift.',
             ],
           },
           {
             title: 'Software Development Engineer I',
-            period: 'JUN 2025 — APR 2026',
+            period: 'JUN 2025 — FEB 2026',
             isCurrent: false,
             skills: ['Redis', 'NestJS', 'Rules Engine', 'Caching', 'PostgreSQL', 'TypeScript'],
             highlights: [
-              'Architected a rules engine, intelligent Redis caching layer, and API payload optimization, slashing result-page response latency from ~500ms to < 100ms across app, web, and Shopify.',
-              'Engineered the diagnostic recommendation pipeline processing user input data to automatically generate personalized treatment plans.',
-              'Developed high-performance NestJS REST APIs and optimized PostgreSQL database queries, building responsive admin interfaces with robust form validation and audit logging.',
+              'Reduced result-page API p95 latency from 500ms to below 100ms (80%+ improvement) through database query optimisation and caching.',
+              'Developed personalised recommendation algorithms and optimised backend services supporting ~200K daily form submissions and 4M associated API requests.',
             ],
           },
         ],
       },
       {
         company: 'PayBolt Technologies',
-        location: 'Bengaluru, Karnataka',
-        period: 'JUL 2024 — JUN 2025',
+        location: 'Bengaluru, India',
+        period: 'JUL 2024 — MAY 2025',
         roles: [
           {
-            title: 'Software Development Engineer I',
-            period: 'JUL 2024 — JUN 2025',
+            title: 'Founding Engineer',
+            period: 'JUL 2024 — MAY 2025',
             isCurrent: false,
             skills: ['PostgreSQL', 'AWS', 'Payment APIs', 'Next.js', 'TypeScript', 'ACID'],
             highlights: [
-              'Architected high-throughput payment microservices for core checkout workflows, including UPI, QR payments, payment links, and connected banking.',
-              'Designed PostgreSQL transaction persistence layers with ACID guarantees, collaborating with DevOps for high availability on AWS.',
-              'Built merchant reconciliation dashboards and real-time transaction monitoring tools in Next.js and TypeScript.',
-              'Engineered idempotent payment settlement processors and webhook event distribution pipelines to ensure zero double-charges.',
+              'Built a payment gateway backend from scratch, designing database architecture, REST APIs, and financial dashboards.',
+              'Optimised database queries and indexing to maintain p95 API latency below 50ms across services handling 1M actual production API requests daily.',
             ],
           },
         ],
       },
       {
         company: 'Webelight Solutions',
-        location: 'Ahmedabad, Gujarat',
+        location: 'Ahmedabad, India',
         period: 'SEP 2023 — JUL 2024',
         roles: [
           {
-            title: 'Jr. React.js Developer',
+            title: 'Frontend Engineer',
             period: 'SEP 2023 — JUL 2024',
             isCurrent: false,
-            skills: ['React', 'Next.js', 'TypeScript', 'SASS', 'Webpack', 'Sentry'],
+            skills: ['React.js', 'Next.js', 'TypeScript', 'SASS', 'Material UI', 'Sentry'],
             highlights: [
-              'Shipped 3+ production web solutions using Next.js, React Hooks, SASS, and Webpack, leading 3 junior developers and lifting team delivery efficiency by 15%.',
-              'Enforced clean-code standards, reusable UI component architecture, and version control (Git) best practices.',
-              'Conducted internal technical workshops on Sentry error monitoring and Docker containerization.',
-              'Optimized client-side rendering performance, state management with Redux/Zustand, and asset delivery.',
+              'Led 3 junior engineers and owned end-to-end frontend development of SarvDhan, a fintech loan management platform.',
+              'Optimised the company’s corporate website, reducing p95 page-load time from 500ms to 150ms (70% improvement).',
+              'Developed low-latency payment APIs and integrated them with frontend applications for the One Global Payment service, contributing to end-to-end payment workflows.',
             ],
           },
         ],
@@ -174,25 +169,18 @@ export const PORTFOLIO_DATA = {
 
   education: [
     {
-      school: 'Indira Gandhi National Open University',
-      degree: 'Master of Computer Applications (MCA)',
-      period: 'JAN 2025 — PRESENT',
-      location: 'New Delhi, India',
-      details: 'Advanced computing, algorithms, distributed architecture, and systems engineering.',
-    },
-    {
       school: 'Newton School',
-      degree: 'Full Stack Web Development',
+      degree: 'Full Stack Web Development (Training & Certification)',
       period: 'AUG 2022 — AUG 2023',
       location: 'Bengaluru, India',
-      details: 'Intensive engineering program in data structures, algorithms, full-stack systems, and web architecture.',
+      details: 'Training in Data Structures and Algorithms, Java, JavaScript, React.js, Node.js, Express.js, and MongoDB.',
     },
     {
       school: 'Nalanda Open University',
-      degree: "Bachelor's Degree",
+      degree: 'Graduation',
       period: 'JUL 2018 — JUN 2021',
       location: 'Patna, Bihar',
-      details: 'Foundational coursework in computing, mathematics, and logical reasoning.',
+      details: 'Studied History, Geography, and Polity before transitioning into software engineering.',
     },
   ] as EducationItem[],
 
@@ -426,35 +414,45 @@ export class BrowserWorkerPool {
   ] as Project[],
 
   skills: {
-    kicker: '04 / TECHNICAL REPERTOIRE',
+    kicker: 'TECHNICAL REPERTOIRE',
     title: 'Skills & Technologies',
     subtitle: 'Technologies used in high-throughput production environments.',
     categories: [
       {
-        title: 'Backend Systems',
-        items: ['Node.js', 'NestJS', 'Express.js', 'PostgreSQL', 'MongoDB', 'Redis', 'REST APIs', 'Microservices'],
-        focus: 'Microservices architecture, query optimization, caching strategies, distributed transactions.',
+        title: 'Languages',
+        items: ['JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'],
+        focus: 'Strongly typed application logic, relational querying, and semantic web foundations.',
       },
       {
-        title: 'Frontend & UI',
-        items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'React Query'],
-        focus: 'Server components, reactive states, modern editorial layouts, accessible interfaces.',
+        title: 'Backend',
+        items: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'Microservices'],
+        focus: 'Scalable microservices, payment infrastructure, API performance optimisation, and system architecture.',
       },
       {
-        title: 'Infrastructure & Cloud',
-        items: ['Docker', 'AWS (EC2, RDS, S3, CloudFront)', 'Nginx', 'CI/CD', 'Sentry'],
-        focus: 'Containerization, cloud deployments, service decoupling, scalable horizontal architecture.',
+        title: 'Frontend',
+        items: ['React.js', 'Next.js', 'React Query', 'Redux Toolkit', 'Tailwind CSS', 'Material UI', 'SASS'],
+        focus: 'High-performance web applications, state management, and responsive component systems.',
       },
       {
-        title: 'Creative Engineering',
-        items: ['GSAP', 'Three.js', 'WebGL', 'Lenis Smooth Scroll'],
-        focus: 'Interactive 3D environments, physics simulations, cinematic typography reveals, smooth scroll.',
+        title: 'Databases & ORM',
+        items: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQLite', 'Prisma', 'TypeORM', 'Mongoose'],
+        focus: 'Schema modelling, query optimisation, indexing, and reliable persistence layers.',
+      },
+      {
+        title: 'Cloud & DevOps',
+        items: ['AWS (EC2, RDS, S3, CloudFront, Route 53)', 'Docker', 'Nginx', 'Git', 'GitHub', 'GitLab'],
+        focus: 'Cloud infrastructure, containerisation, reverse proxying, and production deployments.',
+      },
+      {
+        title: 'Monitoring & Tools',
+        items: ['Grafana', 'Sentry', 'Auth0'],
+        focus: 'Observability, error tracking, and secure authentication workflows.',
       },
     ],
   },
 
   contact: {
-    kicker: '05 / INITIATE CONVERSATION',
+    kicker: 'INITIATE CONVERSATION',
     headline: 'Have an interesting problem to solve?',
     subtext:
       "Whether you are architecting a distributed backend, scaling an existing microservices stack, or building an ambitious digital product, let's talk.",

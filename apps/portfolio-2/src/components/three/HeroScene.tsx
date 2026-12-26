@@ -298,7 +298,7 @@ export function HeroScene() {
 
     const onMobileScroll = () => {
       const y = window.scrollY;
-      scrollState.opacity = Math.max(0.16, 1 - y / 340);
+      scrollState.opacity = Math.max(0.08, 1 - y / 280);
       scrollState.yOffset = Math.min(1.8, y * 0.004);
     };
 
@@ -328,7 +328,7 @@ export function HeroScene() {
           rotZ: 0.25,
           scale: 0.86,
           spread: 0.45,
-          opacity: 0.34,
+          opacity: 0.16,
           duration: 0.18,
         })
           // Stage 3: Experience Timeline
@@ -341,7 +341,7 @@ export function HeroScene() {
             rotZ: -0.2,
             scale: 0.76,
             spread: 0.8,
-            opacity: 0.24,
+            opacity: 0.1,
             duration: 0.2,
           })
           // Stage 4: Selected Projects
@@ -354,7 +354,7 @@ export function HeroScene() {
             rotZ: 0.3,
             scale: 0.78,
             spread: 0.9,
-            opacity: 0.24,
+            opacity: 0.1,
             duration: 0.24,
           })
           // Stage 5: Skills & Technical Repertoire
@@ -367,7 +367,7 @@ export function HeroScene() {
             rotZ: -0.15,
             scale: 0.88,
             spread: 0.5,
-            opacity: 0.3,
+            opacity: 0.12,
             duration: 0.2,
           })
           // Stage 6: Contact & Footer Finale
@@ -380,7 +380,7 @@ export function HeroScene() {
             rotZ: 0,
             scale: 0.98,
             spread: 0.12,
-            opacity: 0.42,
+            opacity: 0.18,
             duration: 0.18,
           });
       });
